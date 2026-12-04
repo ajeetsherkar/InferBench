@@ -1,0 +1,26 @@
+# Model files
+models/*
+!models/.gitkeep
+
+# Benchmark outputs
+results/*
+!results/.gitkeep
+
+logs/*
+!logs/.gitkeep
+
+figures/*
+!figures/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
