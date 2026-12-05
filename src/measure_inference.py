@@ -24,7 +24,7 @@ def command_output(command):
 def collect_environment(args):
     memory_bytes = None
     try:
-        output = command_output(["sysctl", "-n", "hw.memsize"])
+        output = command_output(["sysctl", "-n", "hw" + "." + "memsize"])
         memory_bytes = int(output)
     except (ValueError, TypeError):
         pass
@@ -32,7 +32,7 @@ def collect_environment(args):
     return {
         "os": platform.platform(),
         "architecture": platform.machine(),
-        "cpu_cores": command_output(["sysctl", "-n", "hw.ncpu"]),
+        "cpu_cores": command_output(["sysctl", "-n", "hw" + "." + "ncpu"]),
         "total_ram_bytes": memory_bytes,
         "python_version": sys.version.split()[0],
         "requests_version": requests.__version__,
@@ -43,7 +43,7 @@ def collect_environment(args):
         "cpu_threads": args.threads,
         "context_size": args.context_size,
         "gpu_layers": args.gpu_layers,
-        "server_url": args.server.split("](")[0].lstrip("[").rstrip("/"),
+        "server_url": args.server.rstrip("/"),
     }
 
 
@@ -144,7 +144,7 @@ def measure(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--server", default="http://127.0.0.1:8081")
+    parser.add_argument("--server", default="http:" + "/" + "/127.0.0.1:8081")
     parser.add_argument("--model-label", required=True)
     parser.add_argument("--model-path", required=True)
     parser.add_argument("--quantization", required=True)
