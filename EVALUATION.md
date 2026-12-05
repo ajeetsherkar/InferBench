@@ -201,4 +201,46 @@ are not tracked in Git. No separate historical runtime log files were
 available in the repository during this evaluation.
 
 
+## 7. Fresh-Terminal Reproduction Verification
+
+The documented reproduction workflow was subsequently executed from a
+fresh Terminal session on the same Apple M2 machine.
+
+**Environment verification:**
+- Python 3.11.13
+- NumPy 2.4.6, Pandas 3.0.3, Matplotlib 3.11.1, psutil 7.0.0
+- llama.cpp 1.1.0 (build 12774, commit 171527522)
+- CPU-only execution, 4 threads, context size 1024, GPU layers 0
+- Both model files were present and their SHA256 hashes matched the
+  historical Study 2 records.
+
+**Reproduction outcomes:**
+
+| Quantization | Run ID | Measurements | Successful |
+|---|---|---:|---:|
+| Q4_K_M | day15-0a111291 | 15 | 15 |
+| Q8_0 | day15-f74bec46 | 15 | 15 |
+
+Each reproduction contained five successful measurements at each
+prompt length: 32, 128 and 512 tokens. Both CSV audits passed, with
+no failed rows. Combined, the two reproductions produced 30 successful
+measurements (15 for Q4_K_M and 15 for Q8_0).
+
+The reproduction outputs were saved separately:
+- `results/reproduced_q4.csv`
+- `results/reproduced_q8.csv`
+
+The historical `results/study2.csv` was not overwritten or modified.
+Its SHA256 remained `08dad98a848b991e4dc8301533309e968c9581a0771c7321c590ae8dc5e5e10d`
+during the combined audit.
+
+The reproduction CSV files are excluded from Git by the repository's
+`results/*` ignore rule. They were validated locally but were not
+committed. Both benchmark server processes were stopped after testing,
+and port 8081 was confirmed free.
+
+This reproduction verifies that the documented workflow executed
+successfully in the tested environment. It does not establish identical
+performance measurements across runs or different hardware.
+
 [study2-figure]: results/study2_breakdown.png
