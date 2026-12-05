@@ -72,6 +72,8 @@ in bytes.
 | Q8_0 | 128 | 5 | 154.537 ± 0.321 | 9.338 ± 0.073 | 107.095 ± 0.829 | 572,732,211 |
 | Q8_0 | 512 | 5 | 717.376 ± 4.492 | 10.661 ± 0.135 | 93.815 ± 1.166 | 607,554,765 |
 
+On the Apple MacBook Air with an M2 CPU, Q4_K_M achieved a mean generation throughput of 123.976 tokens/s at a 32-token prompt length (n = 5), compared with 109.224 tokens/s for Q8_0 (n = 5).
+
 Increasing prompt length was associated with higher TTFT and lower
 generation throughput for both quantizations. Q4_K_M had higher measured
 throughput and lower decode latency in all three prompt groups. Q8_0 had
